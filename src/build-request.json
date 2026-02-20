@@ -1,0 +1,77 @@
+{
+  "kind": "build_request",
+  "title": "Create planner app with writing section and photo import",
+  "projectName": "Photo Planner",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "Create a writing section where users can compose and edit text entries",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "wrighting section"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Users can create new text entries",
+        "Users can edit existing text entries",
+        "Text entries are persisted in the backend",
+        "Writing interface is accessible from the main planner view"
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "text": "Implement photo import functionality allowing users to upload and attach photos to their planner entries",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "import Photos"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Users can select and upload photos from their device",
+        "Uploaded photos are stored and associated with planner entries",
+        "Photos are displayed within the planner interface",
+        "Support for common image formats (JPEG, PNG, WebP)"
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "text": "Design a cohesive visual theme for the planner app using warm, inviting colors with clean typography and spacious layouts that evoke a modern journal aesthetic",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Consistent color palette applied throughout the interface",
+        "Typography choices enhance readability for writing-focused app",
+        "Layout provides clear visual hierarchy for planner entries",
+        "Design feels cohesive and professional"
+      ]
+    }
+  ],
+  "constraints": [
+    "All backend logic must reside in the single main actor file",
+    "Frontend must use React, TypeScript, Tailwind CSS, and React Query",
+    "Do not modify immutable frontend paths including useInternetIdentity hooks and UI component sources"
+  ],
+  "nonGoals": [
+    "Calendar integration with external services",
+    "Real-time collaboration features",
+    "Mobile app versions",
+    "Cloud storage sync with third-party services"
+  ],
+  "imageRequirements": {
+    "required": [],
+    "edits": []
+  }
+}

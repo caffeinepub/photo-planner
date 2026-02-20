@@ -1,0 +1,108 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Photo Planner Frontend Implementation",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "summary": "Create a writing section where users can compose and edit text entries",
+      "acceptanceCriteria": [
+        "Users can create new text entries",
+        "Users can edit existing text entries",
+        "Text entries are persisted in the backend",
+        "Writing interface is accessible from the main planner view"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/EntryList.tsx",
+          "operation": "create",
+          "description": "Create component to display all planner entries in a list format with edit/delete actions. Use React Query to fetch entries from backend.getAllEntries() and wire click handlers to navigate to the editor."
+        },
+        {
+          "path": "frontend/src/components/EntryEditor.tsx",
+          "operation": "create",
+          "description": "Create component for composing and editing text entries. Include a textarea for content input, save button that calls backend.addEntry() for new entries or backend.editEntry() for existing ones, and proper form state management. Verify the blob-storage component's usage instructions before implementing photo attachment functionality."
+        },
+        {
+          "path": "frontend/src/hooks/useEntries.ts",
+          "operation": "create",
+          "description": "Create React Query hooks for entry management: useGetAllEntries (queries backend.getAllEntries), useGetEntry (queries backend.getEntry), useAddEntry (mutates via backend.addEntry), useEditEntry (mutates via backend.editEntry), and useDeleteEntry (mutates via backend.deleteEntry). Include proper cache invalidation on mutations."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire EntryList and EntryEditor components into the main app routing. Add routes for the main planner view (showing EntryList) and editor view (showing EntryEditor). Ensure navigation between list and editor is functional."
+        }
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "summary": "Implement photo import functionality allowing users to upload and attach photos to planner entries",
+      "acceptanceCriteria": [
+        "Users can select and upload photos from their device",
+        "Uploaded photos are stored and associated with planner entries",
+        "Photos are displayed within the planner interface",
+        "Support for common image formats (JPEG, PNG, WebP)"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/PhotoUploader.tsx",
+          "operation": "create",
+          "description": "Create component for photo selection and upload using the blob-storage component. Use ExternalBlob.fromBytes() to create blob instances from selected files, withUploadProgress() to track upload progress, and call backend.addPhotoToEntry() to associate photos with entries. Support JPEG, PNG, and WebP formats. Verify the blob-storage component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/EntryCard.tsx",
+          "operation": "create",
+          "description": "Create component to display individual entry with text content and attached photo. Use the blob-storage component's ExternalBlob.getDirectURL() method to display photos efficiently via direct URL for streaming and caching. Show placeholder if no photo is attached."
+        },
+        {
+          "path": "frontend/src/components/EntryEditor.tsx",
+          "operation": "modify",
+          "description": "Integrate PhotoUploader component into the entry editor. Wire photo upload to save alongside text content. Display currently attached photo using ExternalBlob.getDirectURL() for efficient rendering."
+        },
+        {
+          "path": "frontend/src/components/EntryList.tsx",
+          "operation": "modify",
+          "description": "Use EntryCard component to render each entry in the list, displaying both text preview and photo thumbnail when available."
+        },
+        {
+          "path": "frontend/src/hooks/useEntries.ts",
+          "operation": "modify",
+          "description": "Add useAddPhotoToEntry hook that mutates via backend.addPhotoToEntry() and invalidates entry queries on success."
+        }
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "summary": "Design a cohesive visual theme for the planner app using warm, inviting colors with clean typography and spacious layouts",
+      "acceptanceCriteria": [
+        "Consistent color palette applied throughout the interface",
+        "Typography choices enhance readability for writing-focused app",
+        "Layout provides clear visual hierarchy for planner entries",
+        "Design feels cohesive and professional"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/index.css",
+          "operation": "modify",
+          "description": "Define a warm, inviting color palette using CSS custom properties (e.g., warm neutrals, soft accent colors). Apply typography settings for enhanced readability with appropriate font families, sizes, and line heights suited for a writing-focused application. Ensure global styles support the modern journal aesthetic."
+        },
+        {
+          "path": "frontend/tailwind.config.js",
+          "operation": "modify",
+          "description": "Extend Tailwind configuration with custom theme colors matching the warm color palette. Configure typography plugin settings for optimal reading experience. Add spacing scales that support spacious, breathable layouts characteristic of modern journal designs."
+        },
+        {
+          "path": "frontend/src/components/Layout.tsx",
+          "operation": "create",
+          "description": "Create layout component that establishes consistent page structure with proper spacing, clear visual hierarchy, and warm aesthetic. Use as wrapper for main content areas to ensure cohesive design throughout the app."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wrap application content with Layout component to apply consistent visual theme across all views."
+        }
+      ]
+    }
+  ]
+}

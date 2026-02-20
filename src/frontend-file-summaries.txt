@@ -1,0 +1,11 @@
+{
+  "frontend/src/App.tsx": "Main application component that sets up TanStack Router with routes for entry list, new entry creation, and entry editing, all wrapped in a Layout component.",
+  "frontend/src/components/Layout.tsx": "Layout wrapper component providing consistent header with app branding, main content area with Outlet for routing, and footer with attribution.",
+  "frontend/src/components/EntryList.tsx": "Displays all planner entries in a responsive grid layout with options to create new entries and shows empty state when no entries exist.",
+  "frontend/src/components/EntryCard.tsx": "Individual entry card component displaying entry content, photo thumbnail, and action buttons for editing and deleting entries.",
+  "frontend/src/components/EntryEditor.tsx": "Full-featured entry editor allowing users to write text content and upload photos, handling both new entry creation and editing existing entries.",
+  "frontend/src/components/PhotoUploader.tsx": "Photo upload component with drag-and-drop UI, upload progress tracking, image preview, and support for JPEG, PNG, and WebP formats using ExternalBlob.",
+  "frontend/src/hooks/useEntries.ts": "React Query hooks for all entry operations including fetching all entries, getting single entry, adding, editing, and deleting entries with proper cache invalidation.",
+  "frontend/src/index.css": "Global styles with warm, inviting OKLCH color palette for light and dark modes, custom typography using Inter and Crimson Pro fonts, and enhanced readability settings.",
+  "frontend/tailwind.config.js": "Tailwind configuration extending the theme with warm color tokens, custom font families (Inter and Crimson Pro), enhanced border radius values, and typography settings for a modern journal aesthetic."
+}

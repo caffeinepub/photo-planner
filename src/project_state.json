@@ -1,0 +1,51 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 3,
+  "summary": "A planner app with a writing section and photo import capability",
+  "architectural_notes": [],
+  "known_issues": [],
+  "isFixRequest": false,
+  "existing_features": [
+    {
+      "id": "feature-create-a-writing-section-where-users-can-compose-and-edit-text-entries",
+      "title": "Create a writing section where users can compose and edit text entries",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-photo-import-functionality-allowing-users-to-upload-and-attach-photos-to-their-planner-entries",
+      "title": "Implement photo import functionality allowing users to upload and attach photos to their planner entries",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-design-a-cohesive-visual-theme-for-the-planner-app-using-warm-inviting-colors-with-clean-typography-and-spacious-layouts-that-evoke-a-modern-journal-aesthetic",
+      "title": "Design a cohesive visual theme for the planner app using warm, inviting colors with clean typography and spacious layouts that evoke a modern journal aesthetic",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Writing section for notes/text",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-2",
+      "summary": "Photo import capability",
+      "reqIds": [],
+      "status": "pending"
+    }
+  ],
+  "projectName": "Photo Planner",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}

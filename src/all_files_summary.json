@@ -1,0 +1,20 @@
+{
+  "backend/main.mo": "Main Motoko actor implementing a planner backend with CRUD operations for text entries, photo attachment support via blob storage, and persistent Map-based storage.",
+  "feature_evidence.json": "Feature evidence report documenting three implemented features: text entry composition/editing, photo import functionality, and cohesive visual theme with warm colors and modern journal aesthetic.",
+  "frontend-file-summaries.txt": "JSON-formatted summaries of frontend files describing React components, hooks, routing, styling with warm OKLCH colors, and photo upload functionality.",
+  "frontend/index.css": "Tailwind CSS base styles defining OKLCH color variables for light and dark modes with warm, inviting palette and global styling for background and foreground.",
+  "frontend/index.html": "HTML entry point for the Photo Planner app with root div and module script reference to main.tsx.",
+  "frontend/src/App.tsx": "Root React component configuring TanStack Router with routes for entry list, new entry creation, and entry editing within a Layout wrapper.",
+  "frontend/src/components/EntryCard.tsx": "Card component displaying individual planner entries with photo thumbnail, content preview, and edit/delete action buttons with hover effects.",
+  "frontend/src/components/EntryEditor.tsx": "Full-featured editor component for creating and editing entries with textarea for content, photo uploader integration, and save/cancel actions with loading states.",
+  "frontend/src/components/EntryList.tsx": "Main list view displaying all entries in a responsive grid with empty state, entry count, and new entry creation button.",
+  "frontend/src/components/Layout.tsx": "App layout wrapper providing sticky header with branding, main content outlet for routing, and footer with attribution link to caffeine.ai.",
+  "frontend/src/components/PhotoUploader.tsx": "React component for uploading, displaying, and removing photos with drag-and-drop UI, file validation (JPEG/PNG/WebP, max 10MB), upload progress tracking, and error handling using ExternalBlob from the backend.",
+  "frontend/src/hooks/useActor.ts": "Custom React hook that creates and manages an authenticated or anonymous backend actor based on Internet Identity state, automatically invalidating and refetching dependent queries when the actor changes.",
+  "frontend/src/hooks/useEntries.ts": "Custom React hooks using TanStack Query for CRUD operations on journal entries, including fetching all entries, getting a single entry, adding/editing entries with optional photos, and deleting entries.",
+  "frontend/src/hooks/useInternetIdentity.ts": "React context provider and hook for Internet Identity authentication, managing login/logout state, identity persistence, and delegation validation with configurable AuthClient options.",
+  "frontend/src/index.css": "Global Tailwind CSS styles defining a warm color palette with light/dark mode support using OKLCH color space, custom fonts (Inter and Crimson Pro), and CSS custom properties for theming.",
+  "frontend/src/main.tsx": "Application entry point that sets up React root with QueryClientProvider for data fetching and InternetIdentityProvider for authentication context.",
+  "frontend/tailwind.config.js": "Tailwind CSS configuration extending the default theme with custom colors using OKLCH, typography settings (Inter and Crimson Pro fonts), border radius variables, animations, and plugins for typography and container queries.",
+  "project_state.json": "Project metadata tracking implemented features (writing section, photo import, visual theme) and pending feature requests for a planner app with journal-like aesthetics."
+}
